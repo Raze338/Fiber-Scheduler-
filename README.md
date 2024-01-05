@@ -1,93 +1,307 @@
 # fiber_scheduler
 
+This Repo is associated with the "UFCFWR-15-3 Advanced Systems Programming" Assignment.
+
+## Table of Contents
+
+- [About](#about)
+- [Getting Started](#getting-started)
+- [Tasks](#tasks)
+    - [Task 1](#task-1)
+        - [Review](#review)
+        - ["simple_fiber.cpp" Breakdown](#simple_fibercpp-breakdown)
+        - ["foo.cpp" Breakdown](#foocpp-breakdown)
+        - ["foogoo.cpp" Breakdown](#foogoocpp-breakdown)
+        - [Output](#output)
+
+    - [Task 2](#task-2)
+        - [Review](#review-1)
+        - [Fiber API](#fiber-api)
+        - [Fiber Class Breakdown](#fiber-class-breakdown)
+        - [Scheduler Class Breakdown](#scheduler-class-breakdown)
+        - [Unit Testing](#unit-testing)
+        - [Output](#output-1)
+
+    - [Task 3](#task-3)
+        - [Review](#review-2)
+        - [Fiber API](#fiber-api-1)
+        - [Fiber Class Breakdown](#fiber-class-breakdown-1)
+        - [Scheduler Class Breakdown](#scheduler-class-breakdown-1)
+        - [Unit Testing](#unit-testing-1)
+        - [Output](#output-2)
 
 
-## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## About
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+This assignment focuses on creating a lightweight runtime that supports cooperative multitasking. The assignment emphasizes the use of fibers in cooperation with a scheduler to run tasks in a round-robin fashion.
 
-## Add your files
+## Getting Started
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+To run the Tasks in this assignment, use the following commands:
 
-```
-cd existing_repo
-git remote add origin https://gitlab.uwe.ac.uk/mr2-alkhateeb/fiber_scheduler.git
-git branch -M main
-git push -uf origin main
-```
+Acessing tasks:
 
-## Integrate with your tools
+~~~ruby
+$ cd Task<task number>
+~~~
 
-- [ ] [Set up project integrations](https://gitlab.uwe.ac.uk/mr2-alkhateeb/fiber_scheduler/-/settings/integrations)
+Task 1:
 
-## Collaborate with your team
+simple_fiber.cpp
+~~~ruby
+$ clang++ simple_fiber.cpp -o main; ./main
+~~~
+foo.cpp
+~~~ruby
+$ clang++ foo.cpp context/context.s -o main; ./main
+~~~
+foogoo.cpp
+~~~ruby
+$ clang++ foogoo.cpp context/context.s -o main; ./main
+~~~
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+For Task 2, it is essential to complie the simpletest.cpp file as well while running the code:
 
-## Test and Deploy
+~~~ruby
+$ clang++ main.cpp simpletest/simpletest.cpp -o main; ./main
+~~~
 
-Use the built-in continuous integration in GitLab.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Tasks
 
-***
+### Task 1
 
-# Editing this README
+#### Review 
+-Task 1 explores the implementation of a basic fiber system, using the 'context' library to demonstrate context switching. 
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+This is then further developed by creating a fiber with its own stack and context, as well as demonstrating it during cooperative multitasking.
 
-## Suggestions for a good README
+---
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+#### "simple_fiber.cpp" Breakdown
 
-## Name
-Choose a self-explaining name for your project.
+The Volatile Variable:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+~~~ruby
+volatile int x = 0;
+~~~
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+The 'volatile' variable is used here to prevent the compiler from performing optimizations on the variable, which would cause the condition on line 15 to always be true.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Saving Current Context:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+~~~ruby
+Context c;
+get_context(&c);
+~~~
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+This block of code demonstrates the use of the 'Context' library by creating an instance 'c', and using the get_context function to save the current context.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Condition Check And Restoring Context:
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+~~~ruby
+// Check the condition
+if (x == 0) {
+    x = x + 1;
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+    // Restore the context
+    set_context(&c);
+} 
+~~~
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+In this block of code, if the condition is true, the program would "reset" itself to the previously saved context. The set_context function is used to restore that saved context, causing the program to go back to the point where the context was save (right after the use of get_context).
 
-## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---
+
+#### "foo.cpp" Breakdown
+
+Fiber "foo":
+
+~~~ruby
+void foo() {
+    std::cout << "you called foo\n";
+    std::exit(0);
+}
+~~~
+
+This is the Fiber funciton "foo", which prints a message and terminates the program after it is fully executed. Without using 'std::exit(0)' as a terminator, a segmentation fault would occur due to the program continuing execution without proper cleanup.
+
+Stack Allocation and Stack Pointer:
+
+~~~ruby
+// Allocate space for the stack
+    char data[4096];
+
+    // Set up the stack pointer
+    uintptr_t sp = reinterpret_cast<uintptr_t>(data + sizeof(data));
+    sp = (sp & -16L); // Align to 16 bytes
+    sp -= 128; // Adjust for the Red Zone
+    char* stack_pointer = reinterpret_cast<char*>(sp);
+~~~
+
+Space for the stack and the stack pointer for the fiber is setup, being aligned to 16 bytes, and adjusted for the "Red Zone" as per x86-64 System V ABI.
+
+
+Context Setup and context switching:
+
+~~~ruby
+// Create an empty context
+    Context c;
+    c.rip = reinterpret_cast<void*>(&foo);
+    c.rsp = stack_pointer;
+
+    // Set up the initial context for the fiber
+    set_context(&c);
+~~~
+
+This block of code creates an instance of the context structure 'c', and having the instruction pointer (rip) set to the address of "foo", while also having the stack pointer (rsp) set to the already made stack.
+
+"set_context" is then used for the initial context switch which transfers control to the fucntion "foo", printing the message and exiting immediately.
+
+---
+
+#### "foogoo.cpp" Breakdown
+
+"foogoo.cpp" is mainly similar to "foo.cpp" where a new function named "goo" is introduced, having its own stack and stack pointer just as "foo". Main differences will only be presented to avoid repetition.
+
+Global context "main":
+
+~~~ruby
+Context main_c;
+~~~
+
+A global instance of context "main_c" is declared to store the main context.
+
+---
+
+Fibers "foo" and "goo":
+
+~~~ruby
+// Fiber function foo
+void foo() {
+    std::cout << "you called foo\n";
+    set_context(&main_c);
+}
+
+// Fiber function goo
+void goo() {
+    std::cout << "you called goo\n";
+    set_context(&main_c);
+}
+~~~
+
+Both fibers do the same fucntion of printing a message as well as setting their context back to main after execution. Setting their context back to main serves the pupose of having them switch control based on the value of 'x' in the terminating condition below.
+
+---
+
+Main Context:
+
+~~~ruby
+volatile int x = 0;
+    get_context(&main_c);
+~~~
+
+A volatile variable 'x' is used similarly to how it was used in "simple_fiber", as well as having the main context (main_c) initialised by saving the current context with "get_context".
+
+---
+
+Context Switch Condition:
+
+~~~ruby
+// Set up the initial context for the first fiber (foo)
+    if (x == 0) {
+        x++;
+        set_context(&foo_context);
+    } else if (x == 1) {
+        x++;
+        set_context(&goo_context);
+    }
+~~~
+
+This block of code acts as a terminating condition when a context switch is performed based on the value of 'x'; where if x is 0, control would be switched to "foo", and if 'x' is 1, it would switch control to "goo" demonstrating cooperative multitasking between fibers and the main context.
+
+---
+
+#### Output
+
+
+simple_fiber.cpp:
+
+~~~ruby
+a message
+a message
+~~~
+
+---
+
+foo.cpp:
+
+~~~ruby
+you called foo
+~~~
+
+---
+
+foogoo.cpp:
+
+~~~ruby
+you called foo
+you called goo
+~~~
+
+---
+### Task 2
+
+#### Review
+
+---
+
+#### Fiber API
+
+---
+
+#### "Fiber" Class Breakdown
+
+---
+
+#### "Scheduler" Class Breakdown
+
+---
+
+#### Unit testing
+
+---
+
+#### Output
+
+
+---
+### Task 3
+
+#### Review
+
+---
+
+#### Fiber API
+
+---
+
+#### "Fiber" Class Breakdown
+
+---
+
+#### "Scheduler" Class Breakdown
+
+---
+
+#### Unit Testing
+
+---
+
+#### Output
