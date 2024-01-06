@@ -1,3 +1,6 @@
 [submodule "Task1/context"]
 	path = Task1/context
 	url = https://gitlab.uwe.ac.uk/br-gaster/context.git
+[submodule "Task2/simpletest"]
+	path = Task2/simpletest
+	url = https://github.com/kudaba/simpletest
