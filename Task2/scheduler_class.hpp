@@ -11,10 +11,11 @@ public:
         fibers.push_back(f);
     }
 
+    // Main scheduler loop
     void do_it() {
        // return here to re-enter scheduler
         get_context(&context);
-
+        // If there are fibers in the queue, execute the next one
         if (!fibers.empty()) {
             current_fiber = fibers.front();
             fibers.pop_front();
@@ -24,7 +25,7 @@ public:
         }
     }
 
-   
+    // Function to retrieve data from current fiber using Fiber class "get_data"
     void* get_data() {
         return (current_fiber -> get_data());
     }

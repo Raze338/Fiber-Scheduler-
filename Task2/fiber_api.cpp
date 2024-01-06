@@ -1,23 +1,25 @@
 #include "fiber_api.hpp"
 #include "scheduler_class.hpp"
+
+// Global instance for scheduler 
 Scheduler s;
 
-void fiber_exit()
-{
+// fiber_exit function
+void fiber_exit() {
     s.fiber_exit();
 }
 
-void* get_data()
-{
+// get_data function
+void* get_data() {
     return s.get_data();
 }
 
-void spawn(void (*function)(), void *data)
-{
+// spawn function
+void spawn(void (*function)(), void *data) {
     s.spawn(new Fiber(function, data));
 }
 
-void do_it()
-{
+// do_it function
+void do_it() {
     s.do_it();
 }

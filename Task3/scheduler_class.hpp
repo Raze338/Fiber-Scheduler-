@@ -11,6 +11,7 @@ public:
         fibers.push_back(f);
     }
 
+    // Main scheduler loop
     void do_it() {
         // return here to re-enter scheduler
         get_context(&context);
@@ -24,16 +25,18 @@ public:
         }
     }
 
+    // Function to yield control to other fibers
     void yield() {
         if (!fibers.empty()) {
             Fiber* f = fibers.front();
             fibers.pop_front();
             fibers.push_back(current_fiber);
             current_fiber = f;
-            fibers.front()-> yield(current_fiber);
+            fibers.back()-> yield(current_fiber);
         }
     }
 
+    // Function to retrieve data from current fiber using Fiber class "get_data"
     void* get_data() {
         return (current_fiber -> get_data());
     }

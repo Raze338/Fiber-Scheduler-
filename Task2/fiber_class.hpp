@@ -7,8 +7,9 @@
 
 class Fiber {
 public:
-    // Constructor that takes a function pointer (fiber function)
+    // Constructor that takes a function pointer (fiber function) and data
     Fiber(void (*fiberFunction)(), void* data = nullptr) {
+
         // Allocate space for the stack
         stack = new char[4096];
 
@@ -33,7 +34,8 @@ public:
     void switchTo() {
         set_context(&context);
     }
-
+    
+    // Function to retreive data from fiber
     void* get_data() {
         return data;
     }
